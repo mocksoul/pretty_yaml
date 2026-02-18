@@ -19,6 +19,7 @@ yaml_parser = { version = "0.3", path = "../yaml_parser" }
 insta.workspace = true
 similar-asserts = "1.5"
 toml = "0.8"
+pretty_yaml = { path = ".", features = ["config_serde"] }
 
 [features]
 config_serde = ["serde"]

@@ -66,6 +66,12 @@ pub(crate) fn resolve_config(
             },
             trailing_comma: get_value(&mut config, "trailingComma", true, &mut diagnostics),
             format_comments: get_value(&mut config, "formatComments", false, &mut diagnostics),
+            comment_spaces_before: get_value(
+                &mut config,
+                "commentSpacesBefore",
+                1,
+                &mut diagnostics,
+            ) as usize,
             indent_block_sequence_in_map: get_value(
                 &mut config,
                 "indentBlockSequenceInMap",

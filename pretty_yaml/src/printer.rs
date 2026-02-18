@@ -133,7 +133,10 @@ impl DocGen for BlockScalar {
                 .map(|element| match element {
                     SyntaxElement::Token(token) => match token.kind() {
                         SyntaxKind::WHITESPACE => Doc::nil(),
-                        SyntaxKind::COMMENT => Doc::space().append(format_comment(&token, ctx)),
+                        SyntaxKind::COMMENT => Doc::text(
+                            " ".repeat(ctx.options.comment_spaces_before),
+                        )
+                        .append(format_comment(&token, ctx)),
                         SyntaxKind::BLOCK_SCALAR_TEXT => {
                             let text = token.text();
                             if self
@@ -1104,6 +1107,13 @@ where
                             0 => {
                                 if prev_kind == SyntaxKind::COMMENT {
                                     docs.push(Doc::hard_line());
+                                } else if children
+                                    .peek()
+                                    .is_some_and(|el| el.kind() == SyntaxKind::COMMENT)
+                                {
+                                    docs.push(Doc::text(
+                                        " ".repeat(ctx.options.comment_spaces_before),
+                                    ));
                                 } else {
                                     docs.push(Doc::space());
                                 }
@@ -1164,7 +1174,7 @@ fn format_trivias(
                         .peek()
                         .is_some_and(|token| token.kind() == SyntaxKind::COMMENT)
                     {
-                        docs.push(Doc::space());
+                        docs.push(Doc::text(" ".repeat(ctx.options.comment_spaces_before)));
                     } else {
                         docs.push(Doc::line_or_space());
                     }

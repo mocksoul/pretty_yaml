@@ -163,6 +163,7 @@ name = "pretty_yaml"
 version = "0.6.0"
 dependencies = [
  "insta",
+ "pretty_yaml",
  "rowan",
  "serde",
  "similar-asserts",

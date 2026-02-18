@@ -1,0 +1,8 @@
+key: value # one space
+key2: value2  # two spaces
+key3: value3   # three spaces
+nested:
+  - item1 # one space
+  - item2  # two spaces
+  - item3:
+      deep: val # one space

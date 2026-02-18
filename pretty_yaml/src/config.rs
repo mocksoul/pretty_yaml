@@ -76,6 +76,9 @@ pub struct LanguageOptions {
     #[cfg_attr(feature = "config_serde", serde(alias = "formatComments"))]
     pub format_comments: bool,
 
+    #[cfg_attr(feature = "config_serde", serde(alias = "commentSpacesBefore"))]
+    pub comment_spaces_before: usize,
+
     #[cfg_attr(feature = "config_serde", serde(alias = "indentBlockSequenceInMap"))]
     pub indent_block_sequence_in_map: bool,
 
@@ -126,6 +129,7 @@ impl Default for LanguageOptions {
             quotes: Quotes::default(),
             trailing_comma: true,
             format_comments: false,
+            comment_spaces_before: 1,
             indent_block_sequence_in_map: true,
             brace_spacing: true,
             bracket_spacing: false,
